@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Flamengo</title>
+    <link rel="stylesheet" href="styleF.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+  <div class="container-fluid d-flex align-items-center">
+      <a class="navbar-brand d-flex align-items-center" href="entrada.html">
+          <i class="fa-solid fa-house"></i>
+      </a>
+      <h1 id="tituloMenu" class="m-0">Arena Flamengo</h1>
+  </div>
+</nav>
+
+
+    <div class="container-principal">
+
+        <div class="logo"></div>
+
+        <div class="form">
+            <form action="#">
+                <div class="form-header">
+                    <h1>Entrar</h1>
+                    <div class="button">
+                        <button><a href="cadastrase.html" target="_self">Cadastre-se</a></button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+
+                    <div class="input-box">
+                        <label>Nome</label>
+                        <input id='usuario' type="text" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>E-mail</label>
+                        <input id='email' type="email" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Senha</label>
+                        <input id='senha' type="password" placeholder="Digite sua senha" required>
+                    </div>
+
+                </div>
+
+                <div class="continue-button">
+                    <button id="continue"><a href="#">Continuar</a></button>
+                </div>
+            </form>
+        </div>
+
+        <div class="logo"></div>
+
+    </div>
+    <script>
+        const usuarioSalvo = JSON.parse(localStorage.getItem('usuario'));//*Dados salvos no cadastro
+         const emailSalvo = JSON.parse(localStorage.getItem('email'));
+          const senhaSalvo = JSON.parse(localStorage.getItem('senha'));
+         const usuarioentrar = document.getElementById('usuario')//*Dados inseridos nos campos de input
+        const emailentrar = document.getElementById('email')
+        const senhaentrar = document.getElementById('senha')
+        const inserir = document.getElementById('continue')
+        inserir.addEventListener('click',formularioGet)
+
+        function formularioCheck(a,b){
+            return a===b
+        }
+        function formularioGet() {
+            let usuarioJson = String(usuarioSalvo)
+              let emailJson = String(emailSalvo)
+                let senhaJson = String(senhaSalvo)
+            let usuario1 = String(usuarioentrar.value)
+            let email1 = String(emailentrar.value)
+            let senha1 = String(senhaentrar.value)
+            if(formularioCheck(usuario1,usuarioJson)==false&&formularioCheck(email1,emailJson)==false&&formularioCheck(senha1,senhaJson)==false){
+                alert('Cadastre-se primeiro')
+            }
+            else if(formularioCheck(usuario1,usuarioJson)==false){
+                                 alert('Usuario invalido')
+            }else if(formularioCheck(email1,emailJson)==false){
+                alert('Email invalido')
+            }else if(formularioCheck(senha1,senhaJson)==false){
+                 alert('Senha invalida')
+            } else{
+                alert('Login feito com sucesso!');
+window.location.href = "apostar.html" ;
+            }
+
+        }
+    </script>
+</body>
+
+</html>

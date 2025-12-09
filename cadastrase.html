@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadrasto</title>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background-color: #da1d10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container-principal {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            width: 340px;
+            height: 380px;
+            background-image: url("Flamengo-RJ_(BRA).png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .form {
+            width: 520px;
+            background-color: rgb(245, 238, 237);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-header h1::after {
+            content: '';
+            display: block;
+            width: 5rem;
+            height: 0.3rem;
+            background-color: rgb(236, 19, 4);
+            margin-top: 5px;
+            border-radius: 10px;
+        }
+
+        .button button {
+            border: none;
+            background-color: #c3e1e3;
+            padding: 0.4rem 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .button button:hover {
+            background-color: rgb(227, 28, 10);
+        }
+
+        .button button a {
+            text-decoration: none;
+            font-weight: 500;
+            color: black;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+
+        .input-box input {
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 1px 1px 6px #c70303;
+        }
+
+        .input-box input:hover {
+            background-color: #e45555ee;
+        }
+
+        .input-box input::placeholder {
+            color: black;
+        }
+
+        .input-box input:focus-visible {
+            outline: 2px solid #fa0c0cee;
+        }
+
+        .input-box label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: black;
+        }
+
+        .gender-title h6 {
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .gender-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .gender-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .gender-input label {
+            margin-left: 0.3rem;
+            font-size: 0.8rem;
+            color: #c70303;
+        }
+
+        .continue-button button {
+            width: 100%;
+            margin-top: 2rem;
+            border: none;
+            background-color: #d43a2f;
+            padding: 0.7rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .continue-button button:hover {
+            background-color: #c70303;
+        }
+
+        .continue-button button a {
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .container-principal {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .logo {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+        <div class="form">
+            <form action="#">
+                <div class="form-header">
+                    <h1>Cadastre-se</h1>
+                    <div class="button">
+                        <button><a href="formulario.html" target="_self">Entrar</a></button> <!--Redireciona para o site "Entrar"-->
+                    </div>
+                </div>
+
+                <div class="input-group">
+
+                    <div class="input-box">
+                        <label>Nome</label>
+                        <input id='usuario' type="text" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>E-mail</label>
+                        <input id='email' type="email" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Celular</label>
+                        <input id='celular' type="tel" placeholder="(xx) xxxx-xxxx" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Senha</label>
+                        <input id='senhaField' type="password" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Confirme a senha</label>
+                        <input id='senha' type="password" placeholder="Digite a senha novamente" required>
+                    </div>
+
+                    <div class="gender-inputs">
+                        <div class="gender-title">
+                            <h6>Gênero</h6>
+                        </div>
+
+                        <div class="gender-group">
+                            <div class="gender-input">
+                                <input type="radio" name="genero" id="Feminino" value="Feminino">
+                                <label>Feminino</label>
+                            </div>
+
+                            <div class="gender-input">
+                                <input type="radio" name="genero" id="Masculino" value="Masculino">
+                                <label>Masculino</label>
+                            </div>
+
+                            <div class="gender-input">
+                                <input type="radio" name="genero" id="Outro" value="Outro">
+                                <label>Outro</label>
+                            </div>
+
+                            <div class="gender-input">
+                                <input type="radio" name="genero" id="S/G" value="S/G"><!-- S/G = Sem Gênero-->
+                                <label>Prefiro não dizer</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="continue-button">
+                    <button id="continue">Continuar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="logo"></div>
+
+    </form>
+     </div>
+    <script>
+        var continueBut = document.getElementById('continue')
+        continueBut.addEventListener('click', formularioGet)
+        const senhaField = document.getElementById('senhaField')
+        const usuario = document.getElementById('usuario')
+        const email = document.getElementById('email')
+        const senha = document.getElementById('senha')
+        const celular = document.getElementById('celular')
+        const generoA = document.getElementById('Feminino')
+        const generoB = document.getElementById('Masculino')
+        const generoC = document.getElementById('Outro')
+        const generoD = document.getElementById('S/G')
+        function generoCheck(){
+            if(generoA.checked){
+                return generoA.value
+            }else if(generoB.checked){
+                return generoB.value
+            }else if(generoC.checked){
+                return generoC.value
+            }else{
+                return generoD.value
+            }
+        }
+        function atributosCheck(a){
+            if(a===""){
+                return false
+            }else{
+                return true
+            }
+        }
+        function senhaCheck(a, b) {
+            if (a == b) {
+                return true
+            } else {
+                return false
+            }
+        }
+        function formularioGet() {
+            
+            let usuario1 = usuario.value
+            let email1 = email.value
+            let senha1 = senha.value
+            let senhaField1 = senhaField.value
+            let celular1 = celular.value
+            let genero1 = generoCheck()
+            let lista = [usuario1,email1,senha1,senhaField1,celular1,genero1]
+            for(let i = 0;i<lista.length;i++){
+                if(atributosCheck(lista[i])){
+                    continue
+                }else{
+                    alert('preencha todos os campos')
+                    break
+                }
+            }
+            if (atributosCheck(senha1)==true&&atributosCheck(senhaField1)==true&&senhaCheck(senha1, senhaField1) == true) {
+                localStorage.setItem('senha', JSON.stringify(senhaField1));
+                localStorage.setItem('usuario', JSON.stringify(usuario1));
+                localStorage.setItem('email', JSON.stringify(email1));
+                localStorage.setItem('celular', JSON.stringify(celular1));
+                localStorage.setItem('genero', JSON.stringify(genero1));
+                alert('Cadastro feito com sucesso!')
+                 window.open("https://www.youtube.com/watch?v=jDu5ZkO5FO8","_self")
+            } else {
+                alert('senha no campo "senha" não condiz com a senha no campo "digite sua senha"')
+            }
+
+
+
+        }
+    </script>
+</body>
+</html>
