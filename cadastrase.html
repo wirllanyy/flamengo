@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadrasto</title>
-      <style>
+    <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
         * {
@@ -17,7 +18,7 @@
         body {
             width: 100%;
             height: 100vh;
-            background-color: #da1d10;
+           background-color: #4a2f2f !important;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -34,7 +35,7 @@
         .logo {
             width: 340px;
             height: 380px;
-            background-image: url("Flamengo-RJ_(BRA).png");
+            background-image: url("Flamengo-RJ_(BRA) (1).png");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -177,86 +178,89 @@
         }
     </style>
 </head>
-<body>
-   
-        <div class="form">
-            <form action="#">
-                <div class="form-header">
-                    <h1>Cadastre-se</h1>
-                    <div class="button">
-                        <button><a href="formulario.html" target="_self">Entrar</a></button> <!--Redireciona para o site "Entrar"-->
-                    </div>
+
+<body> 
+      <div class="logo"></div>
+
+    <div class="form">
+        <form action="#">
+            <div class="form-header">
+                <h1>Cadastre-se</h1>
+                <div class="button">
+                    <button><a href="formulario.html" target="_self">Entrar</a></button>
+                    <!--Redireciona para o site "Entrar"-->
+                </div>
+            </div>
+
+            <div class="input-group">
+
+                <div class="input-box">
+                    <label>Nome</label>
+                    <input id='usuario' type="text" placeholder="Digite seu nome" required>
                 </div>
 
-                <div class="input-group">
+                <div class="input-box">
+                    <label>E-mail</label>
+                    <input id='email' type="email" placeholder="Digite seu e-mail" required>
+                </div>
 
-                    <div class="input-box">
-                        <label>Nome</label>
-                        <input id='usuario' type="text" placeholder="Digite seu nome" required>
+                <div class="input-box">
+                    <label>Celular</label>
+                    <input id='celular' type="tel" placeholder="(xx) xxxx-xxxx" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Senha</label>
+                    <input id='senhaField' type="password" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Confirme a senha</label>
+                    <input id='senha' type="password" placeholder="Digite a senha novamente" required>
+                </div>
+
+                <div class="gender-inputs">
+                    <div class="gender-title">
+                        <h6>Gênero</h6>
                     </div>
 
-                    <div class="input-box">
-                        <label>E-mail</label>
-                        <input id='email' type="email" placeholder="Digite seu e-mail" required>
-                    </div>
-
-                    <div class="input-box">
-                        <label>Celular</label>
-                        <input id='celular' type="tel" placeholder="(xx) xxxx-xxxx" required>
-                    </div>
-
-                    <div class="input-box">
-                        <label>Senha</label>
-                        <input id='senhaField' type="password" placeholder="Digite sua senha" required>
-                    </div>
-
-                    <div class="input-box">
-                        <label>Confirme a senha</label>
-                        <input id='senha' type="password" placeholder="Digite a senha novamente" required>
-                    </div>
-
-                    <div class="gender-inputs">
-                        <div class="gender-title">
-                            <h6>Gênero</h6>
+                    <div class="gender-group">
+                        <div class="gender-input">
+                            <input type="radio" name="genero" id="Feminino" value="Feminino">
+                            <label>Feminino</label>
                         </div>
 
-                        <div class="gender-group">
-                            <div class="gender-input">
-                                <input type="radio" name="genero" id="Feminino" value="Feminino">
-                                <label>Feminino</label>
-                            </div>
+                        <div class="gender-input">
+                            <input type="radio" name="genero" id="Masculino" value="Masculino">
+                            <label>Masculino</label>
+                        </div>
 
-                            <div class="gender-input">
-                                <input type="radio" name="genero" id="Masculino" value="Masculino">
-                                <label>Masculino</label>
-                            </div>
+                        <div class="gender-input">
+                            <input type="radio" name="genero" id="Outro" value="Outro">
+                            <label>Outro</label>
+                        </div>
 
-                            <div class="gender-input">
-                                <input type="radio" name="genero" id="Outro" value="Outro">
-                                <label>Outro</label>
-                            </div>
-
-                            <div class="gender-input">
-                                <input type="radio" name="genero" id="S/G" value="S/G"><!-- S/G = Sem Gênero-->
-                                <label>Prefiro não dizer</label>
-                            </div>
+                        <div class="gender-input">
+                            <input type="radio" name="genero" id="S/G" value="S/G"><!-- S/G = Sem Gênero-->
+                            <label>Prefiro não dizer</label>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="continue-button">
-                    <button id="continue">Continuar</button>
-                </div>
-            </form>
-        </div>
+            <div class="continue-button">
+                <button id="cadastrar">Cadastrar</button>
+            </div>
+        </form>
+    </div>
 
-        <div class="logo"></div>
+    <div class="logo"></div>
 
     </form>
-     </div>
+    </div>
     <script>
-        var continueBut = document.getElementById('continue')
-        continueBut.addEventListener('click', formularioGet)
+        var cadastrarBut = document.getElementById('cadastrar')
+        cadastrarBut.addEventListener('click', formularioGet)
         const senhaField = document.getElementById('senhaField')
         const usuario = document.getElementById('usuario')
         const email = document.getElementById('email')
@@ -266,21 +270,21 @@
         const generoB = document.getElementById('Masculino')
         const generoC = document.getElementById('Outro')
         const generoD = document.getElementById('S/G')
-        function generoCheck(){
-            if(generoA.checked){
+        function generoCheck() {
+            if (generoA.checked) {
                 return generoA.value
-            }else if(generoB.checked){
+            } else if (generoB.checked) {
                 return generoB.value
-            }else if(generoC.checked){
+            } else if (generoC.checked) {
                 return generoC.value
-            }else{
+            } else {
                 return generoD.value
             }
         }
-        function atributosCheck(a){
-            if(a===""){
+        function atributosCheck(a) {
+            if (a === "") {
                 return false
-            }else{
+            } else {
                 return true
             }
         }
@@ -292,30 +296,31 @@
             }
         }
         function formularioGet() {
-            
+
             let usuario1 = usuario.value
             let email1 = email.value
             let senha1 = senha.value
             let senhaField1 = senhaField.value
             let celular1 = celular.value
             let genero1 = generoCheck()
-            let lista = [usuario1,email1,senha1,senhaField1,celular1,genero1]
-            for(let i = 0;i<lista.length;i++){
-                if(atributosCheck(lista[i])){
+            let lista = [usuario1, email1, senha1, senhaField1, celular1, genero1]
+            for (let i = 0; i < lista.length; i++) {
+                if (atributosCheck(lista[i])) {
                     continue
-                }else{
+                } else {
                     alert('preencha todos os campos')
                     break
                 }
             }
-            if (atributosCheck(senha1)==true&&atributosCheck(senhaField1)==true&&senhaCheck(senha1, senhaField1) == true) {
-                localStorage.setItem('senha', JSON.stringify(senhaField1));
-                localStorage.setItem('usuario', JSON.stringify(usuario1));
-                localStorage.setItem('email', JSON.stringify(email1));
-                localStorage.setItem('celular', JSON.stringify(celular1));
-                localStorage.setItem('genero', JSON.stringify(genero1));
-                alert('Cadastro feito com sucesso!')
-                 window.open("https://www.youtube.com/watch?v=jDu5ZkO5FO8","_self")
+            if (atributosCheck(senha1) == true && atributosCheck(senhaField1) == true && senhaCheck(senha1, senhaField1) == true) {
+                localStorage.setItem('senha', JSON.stringify(senhaField1))
+                localStorage.setItem('usuario', JSON.stringify(usuario1))
+                localStorage.setItem('email', JSON.stringify(email1))
+                localStorage.setItem('celular', JSON.stringify(celular1))
+                localStorage.setItem('genero', JSON.stringify(genero1))
+                window.open("apostar.html")
+                console.log('chegou')
+                
             } else {
                 alert('senha no campo "senha" não condiz com a senha no campo "digite sua senha"')
             }
@@ -325,4 +330,5 @@
         }
     </script>
 </body>
+
 </html>
